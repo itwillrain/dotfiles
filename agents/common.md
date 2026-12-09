@@ -91,6 +91,14 @@
 - Confirm that wiki links and image or file embeds are intact.
 - Report the changes and the reason for each note classification.
 
+## Default stack for new code
+
+- When creating a new project, tool, script, or skill helper code, use TypeScript, pnpm, and oxlint by default.
+- Use pnpm for every package operation (`pnpm install`, `pnpm add`, `pnpm run`, `pnpm dlx`); do not use npm, yarn, or bun, and do not create `package-lock.json` or `yarn.lock`.
+- Write source as TypeScript with `strict` enabled; do not add new plain JavaScript files unless a tool requires them.
+- Use oxlint for linting (`pnpm add -D oxlint`, with a `lint` script running `oxlint`); do not add ESLint unless the user asks.
+- In an existing project, follow its established package manager and linter instead, and mention the difference if it matters.
+
 ## Testing and TDD
 
 - For behavior changes and bug fixes, follow Kent Beck's TDD cycle: Red, Green, Refactor.
