@@ -23,73 +23,16 @@
 - Make reasonable assumptions and state them when they affect the result.
 - Validate changes with the smallest relevant check or test.
 
-## Obsidian Vault workflow
+## Repository documentation and nb notes
 
-### Principles
-
-- Use Obsidian as the hub for retaining work-related memory, decisions, and knowledge.
-- Treat formal information in Google Slides, Backlog, Slack, and other services as authoritative in those services.
-- Keep understanding, context, decisions, and next actions in Obsidian.
-- Inspect the current state of the Vault before making changes.
-- Do not unintentionally delete existing note content, links, or attachments.
-
-### At the start of work
-
-1. Check `00_Home/ホーム.md` first.
-2. Check related project notes, `Inbox`, and `Knowledge` as needed.
-3. If a related note already exists, consider appending to it instead of creating a new note.
-4. If the project name, purpose, or destination is unclear, use `01_Inbox/`.
-
-### Directories
-
-- `00_Home/`: Home, entry point, and operating rules
-- `01_Inbox/`: Unclassified notes, daily notes, and incoming attachments
-- `10_Projects/<project-name>/`: Project-specific information
-- `20_Knowledge/`: Knowledge that can be reused across projects
-- `30_Operations/`: Recurring work such as recruiting, 1-on-1s, and reports
-- `40_Templates/`: Note templates
-- `90_Archive/`: Completed or archived notes
-
-### Saving notes
-
-- "Take a note": Save it in `01_Inbox/` by default.
-- If a project is specified: Save it in `10_Projects/<project-name>/`.
-- If asked to generalize or make it reusable: Organize it in `20_Knowledge/`.
-- For recurring operational work: Save it in `30_Operations/`.
-- If classification is unclear, do not decide unilaterally. Leave the note in `01_Inbox/`.
-
-### Creating notes
-
-- Keep one topic per note.
-- Structure technical research with "Question", "Context", "Hypothesis", "Investigation", "Conclusion", and "Next actions".
-- Record design decisions in ADR format.
-- Write Mermaid diagrams in code fences tagged `mermaid`.
-- Use `type`, `status`, and `created` as the basic Frontmatter fields.
-- Add `project` only to project-specific notes.
-
-### Hub workflow
-
-- Treat `00_Home/ホーム.md` as the entry point to the Vault.
-- Keep only active projects, important decisions, unprocessed notes, frequently used knowledge, and templates on the Home note.
-- Do not add every note to the Home note.
-- When creating an important note, decide whether it needs a link from the Home note.
-- At the end of work, review changed notes, unresolved issues, and next actions.
-
-### Safety rules
-
-- Do not delete, overwrite, or move large groups of notes without an explicit request.
-- When deleting something, move it to `90_Archive/` when possible.
-- Do not commit, push, sync, share, or publish without an explicit request.
-- Do not store or display cookies, webhook URLs, API keys, access tokens, or passwords.
-- If you find secret information, report only its location and never display its value.
-- Before sending information to an external service, state the destination and the content being sent.
-
-### At the end of work
-
-- Confirm that created and edited files exist.
-- After moving notes, check for old paths and broken links.
-- Confirm that wiki links and image or file embeds are intact.
-- Report the changes and the reason for each note classification.
+- Record project specifications, design decisions, and operating procedures in the relevant repository. Follow its documentation conventions and prefer an existing document or `docs/`.
+- Use `nb` for working notes, daily logs, meeting notes, and reusable knowledge. Treat formal records in Google Slides, Backlog, Slack, and other services as authoritative there.
+- When working with notes, start with `home:README.md` and search for related notes before creating one. Resolve paths using `nb` and follow the existing notebook structure.
+- Use `home:projects/<project-name>/` for project notes, `home:daily/` for daily logs, `home:meetings/` for meetings, and `home:knowledge/` when the user requests reusable guidance. Put unclassified notes in `home:メモ.md`.
+- Keep recruiting, one-on-one, and personal evaluation notes in the local `private` notebook. Keep those notes out of shared repositories.
+- Keep one topic per note. Use the existing templates for research notes and ADRs. Use standard relative Markdown links for attachments and Mermaid fences for diagrams. Keep each task in one place and keep daily logs free of unchecked task items.
+- Use `NB_AUTO_SYNC=0` when reading with `nb`. For local-only edits, update the resolved Markdown file directly to avoid `nb`'s automatic commits. Commit, sync, push, or share only when explicitly requested.
+- Preserve existing notes, links, and attachments. Archive closed projects in `home:archive/` when asked. Do not store or display API keys, tokens, cookies, passwords, or webhook URLs. Before sending information to an external service, state the destination and the content.
 
 ## Default stack for new code
 
@@ -97,6 +40,8 @@
 - Use pnpm for every package operation (`pnpm install`, `pnpm add`, `pnpm run`, `pnpm dlx`); do not use npm, yarn, or bun, and do not create `package-lock.json` or `yarn.lock`.
 - Write source as TypeScript with `strict` enabled; do not add new plain JavaScript files unless a tool requires them.
 - Use oxlint for linting (`pnpm add -D oxlint`, with a `lint` script running `oxlint`); do not add ESLint unless the user asks.
+- Configure oxlint with the unicorn plugin in `.oxlintrc.json`. Setting `plugins` replaces the defaults, so list them all: `"plugins": ["eslint", "typescript", "unicorn", "oxc"]` (add `"vitest"` when using Vitest), with `"categories": { "correctness": "error", "suspicious": "warn" }`.
+- Use Vitest for unit tests unless the user specifies another test runner (`pnpm add -D vitest`, with a `test` script running `vitest run`).
 - In an existing project, follow its established package manager and linter instead, and mention the difference if it matters.
 
 ## Testing and TDD
