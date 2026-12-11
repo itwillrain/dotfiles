@@ -60,6 +60,14 @@ mise lock --bump
 `mise lock --bump` を実行します。
 VS Code 拡張は `vscode/extensions` を正とし、bootstrap の最後に不足分をインストールします。
 
+## Git リポジトリの配置
+
+対話 Fish で `git clone https://github.com/owner/repo.git` と入力すると、`ghq get` が
+`~/gitserver/github.com/owner/repo` に配置します。SSH のリモート URL も使えます。
+すでに ghq 管理下にあるリポジトリは、その作業コピーをそのまま使います。
+保存先やオプションを指定した場合、ローカルパスを clone する場合、スクリプトから実行する場合は通常の Git で処理します。
+URL のみで現在のディレクトリに clone したいときは `command git clone <URL>` を使います。
+
 ## Keyboard layout philosophy
 
 ショートカットは、操作の範囲で修飾キーを使い分けます。
