@@ -1,2 +1,6 @@
-[user]
-	email = REDACTED
+# 会社のメールアドレスは公開リポジトリに入れず、Git で管理しない team-lab.local.gitconfig に置く。
+# 例:
+#   [user]
+#   	email = <会社のメールアドレス>
+[include]
+	path = ~/.config/git/team-lab.local.gitconfig

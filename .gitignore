@@ -2,3 +2,6 @@
 .DS_Store
 fish_variables*
 .agents/skills/
+
+# 会社のメールアドレスなど、公開しないローカル設定
+dot_config/git/*.local.gitconfig

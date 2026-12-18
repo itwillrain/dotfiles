@@ -1,0 +1,4 @@
+# 個人アカウント（itwillrain）のリポジトリでは、置き場所に関係なく noreply を使う。
+# gitdir の判定だけだと、team-lab 配下などに置いたときに会社のアドレスが入るため。
+[user]
+	email = 4383381+itwillrain@users.noreply.github.com
