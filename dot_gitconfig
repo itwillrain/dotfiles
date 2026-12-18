@@ -3,7 +3,12 @@ root = ~/gitserver
 [user]
 name = Matsushita Takeshi
 email = 4383381+itwillrain@users.noreply.github.com
-[includeIf "gitdir:~/gitserver/github.com/team-lab/"]
+# 会社の organization のリモートを持つリポジトリは会社のアドレスにする。置き場所では判定しない
+[includeIf "hasconfig:remote.*.url:git@github.com:team-lab/**"]
+	path = ~/.config/git/team-lab.gitconfig
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/team-lab/**"]
+	path = ~/.config/git/team-lab.gitconfig
+[includeIf "hasconfig:remote.*.url:https://github.com/team-lab/**"]
 	path = ~/.config/git/team-lab.gitconfig
 # 後に書いた設定が優先される。個人アカウントのリモートを持つリポジトリは noreply に戻す
 [includeIf "hasconfig:remote.*.url:git@github.com:itwillrain/**"]
