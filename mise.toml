@@ -77,7 +77,7 @@ zoxide = "latest"
 "~/.claude/skills/vercel-composition-patterns" = { source = "~/gitserver/github.com/itwillrain/dotfiles/.agents/skills/vercel-composition-patterns", mode = "symlink" }
 "~/.claude/skills/vercel-react-best-practices" = { source = "~/gitserver/github.com/itwillrain/dotfiles/.agents/skills/vercel-react-best-practices", mode = "symlink" }
 "~/.codex/AGENTS.md" = { source = "~/gitserver/github.com/itwillrain/dotfiles/agents/common.md", mode = "symlink" }
-"~/.codex/config.toml" = { source = "~/gitserver/github.com/itwillrain/dotfiles/dot_codex/config.toml", mode = "symlink" }
+"~/.codex/config.toml/shared" = { source = "~/gitserver/github.com/itwillrain/dotfiles/dot_codex/config.toml", merge = true }
 "~/.codex/skills/bro" = { source = "~/gitserver/github.com/itwillrain/dotfiles/.agents/skills/bro", mode = "symlink" }
 "~/.codex/skills/domain-modeling" = { source = "~/gitserver/github.com/itwillrain/dotfiles/.agents/skills/domain-modeling", mode = "symlink" }
 "~/.codex/skills/grill-with-docs" = { source = "~/gitserver/github.com/itwillrain/dotfiles/.agents/skills/grill-with-docs", mode = "symlink" }
