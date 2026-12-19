@@ -2,6 +2,10 @@
 .DS_Store
 fish_variables*
 .agents/skills/
+.kiro/skills/
+.tabnine/agent/skills/
+dot_config/fish/conf.d/00_fig_pre.fish
+dot_config/fish/conf.d/99_fig_post.fish
 
 # 会社のメールアドレスなど、公開しないローカル設定
 dot_config/git/*.local.gitconfig
