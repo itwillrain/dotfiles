@@ -16,3 +16,6 @@ composerEnterBehavior = "cmdAlways"
 
 [features]
 hooks = true
+
+[tui]
+vim_mode_default = true
