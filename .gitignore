@@ -6,6 +6,7 @@ fish_variables*
 .tabnine/agent/skills/
 dot_config/fish/conf.d/00_fig_pre.fish
 dot_config/fish/conf.d/99_fig_post.fish
+dot_config/fish/conf.d/kiro-cli-path.fish
 
 # 会社のメールアドレスなど、公開しないローカル設定
 dot_config/git/*.local.gitconfig
