@@ -22,13 +22,14 @@ default-root-container-layout = "tiles"
 default-root-container-orientation = "auto"
 
 # Keep only the small set of apps with a stable home in predictable workspaces.
-# 0: Slack, 1: Chrome, 2: Figma, T: Ghostty/Herdr
+# 0: Slack, 1: Chrome, 2: Figma, T: Rex, Ghostty
 on-window-detected = [
   { if = 'test %{app-bundle-id} = com.google.Chrome', run = 'move-node-to-workspace 1' },
   { if = 'test %{app-bundle-id} = com.figma.Desktop', run = 'move-node-to-workspace 2' },
   { if = 'test %{app-bundle-id} = md.obsidian', run = 'layout floating' },
   { if = 'test %{app-bundle-id} = com.apple.finder', run = 'layout floating' },
   { if = 'test %{app-bundle-id} = com.mitchellh.ghostty', run = 'move-node-to-workspace T' },
+  { if = 'test %{app-bundle-id} = com.superlogical.rex', run = 'move-node-to-workspace T' },
   { if = 'test %{app-bundle-id} = com.tinyspeck.slackmacgap', run = 'move-node-to-workspace 0' },
 ]
 

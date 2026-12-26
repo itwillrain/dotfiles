@@ -45,7 +45,6 @@ zoxide = "latest"
 "brew:git-lfs" = "latest"
 "brew:gnupg" = "latest"
 "brew:graphviz" = "latest"
-"brew:herdr" = "latest"
 "brew:imagemagick" = "latest"
 "brew:jq" = "latest"
 "brew:leaf-markdown-viewer" = "latest"
@@ -93,7 +92,6 @@ zoxide = "latest"
 "~/.config/fish" = { source = "~/gitserver/github.com/itwillrain/dotfiles/dot_config/fish", mode = "symlink" }
 "~/.config/gh-dash/config.yml" = { source = "~/gitserver/github.com/itwillrain/dotfiles/dot_config/gh-dash/config.yml", mode = "symlink" }
 "~/.config/git" = { source = "~/gitserver/github.com/itwillrain/dotfiles/dot_config/git", mode = "symlink" }
-"~/.config/herdr/config.toml" = { source = "~/gitserver/github.com/itwillrain/dotfiles/dot_config/herdr/config.toml", mode = "symlink" }
 "~/.config/hunk/config.toml" = { source = "~/gitserver/github.com/itwillrain/dotfiles/dot_config/hunk/config.toml", mode = "symlink" }
 "~/.config/karabiner/karabiner.json" = { source = "~/gitserver/github.com/itwillrain/dotfiles/dot_config/private_karabiner/private_karabiner.json", mode = "symlink" }
 "~/.config/leaf/config.toml" = { source = "~/gitserver/github.com/itwillrain/dotfiles/dot_config/leaf/config.toml", mode = "symlink" }
@@ -230,7 +228,6 @@ depends = [
   "fish:plugins",
   "google-chrome:install",
   "google-japanese-ime:install",
-  "ghostty:install",
   "gh-dash:install",
   "hammerspoon:install",
   "oh-my-posh:install",
@@ -239,6 +236,7 @@ depends = [
   "macos:aerospace",
   "obsidian:install",
   "raycast:install",
+  "rex:install",
   "skills:install",
   "ice:install",
   "vscode:install",
@@ -290,6 +288,10 @@ fi
 [tasks."ghostty:install"]
 description = "Install Ghostty through Homebrew"
 run = "test -d /Applications/Ghostty.app || brew install --cask ghostty"
+
+[tasks."rex:install"]
+description = "Install Rex through Homebrew"
+run = "test -d /Applications/Rex.app || brew install --cask rex-app"
 
 [tasks."hammerspoon:install"]
 description = "Install Hammerspoon through Homebrew"
@@ -346,5 +348,6 @@ description = "Install Visual Studio Code through Homebrew"
 run = "test -d '/Applications/Visual Studio Code.app' || brew install --cask visual-studio-code"
 
 [tasks."agents:setup"]
-description = "Install the Codex integration for Herdr"
-run = "herdr integration install codex"
+description = "Install the Codex integration for Rex"
+depends = ["rex:install"]
+run = "rex skill setup --agent codex"

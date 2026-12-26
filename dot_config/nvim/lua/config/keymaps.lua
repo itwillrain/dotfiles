@@ -8,32 +8,49 @@ vim.keymap.set("n", "<leader>ml", function()
 	Snacks.terminal({ "leaf", vim.fn.expand("%:p") }, { win = { style = "float" } })
 end, { desc = "Open in leaf" })
 
--- Toggle a herdr pane running a command for the current file.
--- `panes` keeps one pane id per kind so each kind toggles independently.
+-- Both leaf shortcuts toggle the same preview. Mermaid has its own pane.
 local panes = {}
-local function toggle_herdr_pane(kind, direction, command)
+local function toggle_rex_pane(kind, direction, command)
 	return function()
-		if not vim.env.HERDR_ENV then
-			return vim.notify("herdr の中で nvim を起動していません", vim.log.levels.WARN)
+		local anchor = vim.env.REX_BLOCK
+		if not anchor or anchor == "" then
+			return vim.notify("Rex の中で nvim を起動してください", vim.log.levels.WARN)
 		end
 		if panes[kind] then
-			vim.system({ "herdr", "pane", "close", panes[kind] }):wait()
+			local close = vim.system({ "rex", "block", "close", "-s", anchor, panes[kind] }, { text = true }):wait()
+			if close.code == 0 then
+				panes[kind] = nil
+				return
+			end
+			-- Rex returns 3 when the preview was already closed.
+			if close.code ~= 3 then
+				return vim.notify(close.stderr, vim.log.levels.ERROR)
+			end
 			panes[kind] = nil
-			return
 		end
 		vim.cmd("silent write")
-		local split = vim.system({ "herdr", "pane", "split", "--current", "--direction", direction, "--no-focus" }, { text = true }):wait()
-		local ok, res = pcall(vim.json.decode, split.stdout)
-		if not ok then
-			return vim.notify("herdr pane split に失敗しました", vim.log.levels.ERROR)
+		local args = { "rex", "split", "-b", anchor, "--split=" .. direction, "--focus=false", "--json", "--shell=none" }
+		if kind == "mermaid" then
+			table.insert(args, "--keep-open")
 		end
-		panes[kind] = res.result.pane.pane_id
-		vim.system({ "herdr", "pane", "run", panes[kind], command .. " " .. vim.fn.shellescape(vim.fn.expand("%:p")) }):wait()
+		vim.list_extend(args, { "--" })
+		vim.list_extend(args, command)
+		table.insert(args, vim.fn.expand("%:p"))
+		local split = vim.system(args, { text = true }):wait()
+		if split.code ~= 0 then
+			return vim.notify(split.stderr, vim.log.levels.ERROR)
+		end
+		local ok, res = pcall(vim.json.decode, split.stdout)
+		if not ok or not res.block_ids or not res.block_ids[1] then
+			return vim.notify("Rex のペイン ID を取得できませんでした", vim.log.levels.ERROR)
+		end
+		panes[kind] = res.block_ids[1]
 	end
 end
-vim.keymap.set("n", "<leader>mw", toggle_herdr_pane("leaf", "right", "leaf --watch"), { desc = "Toggle leaf --watch pane (right)" })
-vim.keymap.set("n", "<leader>mW", toggle_herdr_pane("leaf", "down", "leaf --watch"), { desc = "Toggle leaf --watch pane (down)" })
-vim.keymap.set("n", "<leader>mm", toggle_herdr_pane("mermaid", "down", "mermaid"), { desc = "Toggle mermaid pane (down)" })
+local leaf = { "leaf", "--watch" }
+vim.keymap.set("n", "<leader>mw", toggle_rex_pane("leaf", "right", leaf), { desc = "Toggle leaf --watch pane (right)" })
+vim.keymap.set("n", "<leader>mW", toggle_rex_pane("leaf", "below", leaf), { desc = "Toggle leaf --watch pane (down)" })
+vim.keymap.set("n", "<leader>mm", toggle_rex_pane("mermaid", "below", { "fish", "-c", 'mermaid "$argv[1]"' }), { desc = "Toggle mermaid pane (down)" })
 
 -- Render the whole Markdown file (mermaid included) as HTML and open it in the browser.
 vim.keymap.set("n", "<leader>mo", function()

@@ -18,7 +18,7 @@ mise bootstrap
 
 `mise bootstrap` は次の状態に収束させます。
 
-- Homebrew の CLI と主要 GUI アプリ（AeroSpace、AeroKit、Antigravity CLI、CotEditor、ChatGPT/Codex、Raycastを含む）
+- Homebrew の CLI と主要 GUI アプリ（Rex、AeroSpace、AeroKit、Antigravity CLI、CotEditor、ChatGPT/Codex、Raycastを含む）
 - Docker CLI、Docker Compose、Colima（Docker Desktopは使用しない）
 - Node.js、Python、Go、Deno、AWS CLI、Starship、zoxide
 - mise 自身と Fish、Git、Neovim、Karabiner、VS Code の設定リンク
@@ -93,20 +93,21 @@ colima start
 
 ## AI agent workflow
 
-Codex の並列作業とセッション維持に Herdr を使います。
-本体は `mise bootstrap` で導入し、初回だけCodex連携を有効化します。
+Rex のペインを分割して Codex を並列に実行します。AeroSpace では `Option + T` で端末に切り替えます。
+Rex は `mise bootstrap` で導入し、初回に Codex 連携を有効化します。
 
 ```shell
 mise run agents:setup
 ```
 
-Herdrのセッションとログは端末ローカルとし、Git管理しません。
+Rex のウィンドウを閉じても、ローカルサーバーが動いている間は作業が続きます。
+サーバー再起動後は、必要なペインで `codex resume` を実行します。
+セッションとログは端末ローカルに保存します。
 
 ## Markdown とノートのショートカット
 
-Neovim で開いている Markdown を、Herdr のペインで確認できます。
-`<leader>` は LazyVim の標準（Space）です。Herdr の中で Neovim を起動したときだけ、
-ペイン操作のキーが動きます。
+Rex 内で Neovim を起動すると、編集中の Markdown を隣のペインで確認できます。
+`<leader>` は LazyVim の標準（Space）です。
 
 | キー | 動作 |
 | --- | --- |
@@ -117,9 +118,8 @@ Neovim で開いている Markdown を、Herdr のペインで確認できます
 
 - `leaf --watch` は保存のたびに自動で再読み込みします。Mermaid は開いたときに一度だけ描画するため、
   図を直したら閉じて開き直してください。
-- Mermaid の画像表示には、Kitty graphics 対応の端末（Ghostty）と `chafa`、`mermaid-cli`、
-  Google Chrome が必要です。Herdr 側は `terminal.kitty_graphics`（標準で true）で通します。
-- Herdr の標準キーで、`prefix+shift+H/J/K/L` がフォーカス中のペインと隣のペインの入れ替えです。
+- Mermaid は Fish の `mermaid` 関数で描画し、Rex の Kitty graphics で表示します。
+  `chafa`、`mermaid-cli`、Google Chrome が必要です。
 
 nb のノートは、Fish の関数から操作します。
 

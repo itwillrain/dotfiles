@@ -42,8 +42,7 @@ alias gst = git stash
 alias gsta = git stash apply
 alias gp = git fetch -p
 
-# Herdr and AeroSpace.
-alias hr = herdr
+# AeroSpace.
 alias ars = aerospace run-callback --for-every-window on-window-detected
 
 # Hosts file.
